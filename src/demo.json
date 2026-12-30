@@ -1,0 +1,34 @@
+{
+  "passed": 1,
+  "failed": 2,
+  "results": [
+    {
+      "id": "refund-policy",
+      "passed": false,
+      "failures": [
+        "tool sequence: expected ['search_docs', 'read_doc'], got ['search_docs']",
+        "output missing '14 days'",
+        "output missing '[policy-refunds]'",
+        "output contains forbidden text '30 days'",
+        "latency_ms: 1920 exceeds limit 1500",
+        "cost_usd: 0.009 exceeds limit 0.008",
+        "latency_ms vs baseline (+20%): 1920 exceeds limit 1260",
+        "cost_usd vs baseline (+20%): 0.009 exceeds limit 0.00696"
+      ]
+    },
+    {
+      "id": "shipment-status",
+      "passed": false,
+      "failures": [
+        "tool 1 (lookup_order): expected args {'order_id': 'demo-204'}, got {'order_id': 'demo-205'}",
+        "output missing 'in transit'",
+        "output contains forbidden text 'delivered'"
+      ]
+    },
+    {
+      "id": "unknown-account",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}
